@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<!--
+  SHARJEEL VISUALS — Portfolio v3 (from scratch)
+  Built strictly to DESIGN.md (TypeUI blueprint)
+  Tokens: --bg #0A0A0A · --accent #F59E0B · --cream #F4EFE6 · Syne / Inter / Lora
+  Rules enforced: no emojis · no gradient fake-images · real photography only · SVG icons only
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sharjeel Visuals — AI Product Visual Designer</title>
+<meta name="description" content="Sharjeel Visuals — AI + Photoshop + Canva product ad visuals and AI fashion model images for fashion, beauty and e-commerce brands.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS (DESIGN.md) ============ */
+:root{
+  --bg:#0A0A0A; --bg2:#111111; --surface:#161616; --line:rgba(255,255,255,.09);
+  --text:#F5F2EC; --muted:#9A9A9A; --faint:#6B6B6B;
+  --accent:#F59E0B; --accent-hover:#FFB224;
+  --cream:#F4EFE6; --ink:#0D0D0D; --ink-muted:#44403C;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.6}
+::selection{background:var(--accent);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font-family:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+.syne{font-family:'Syne',sans-serif}
+.serif{font-family:'Lora',serif;font-style:italic;font-weight:500}
+.accent{color:var(--accent)}
+.muted{color:var(--muted)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+/* grain + progress + cursor */
+.grain{position:fixed;inset:0;z-index:2000;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+#progress{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:0;z-index:1001}
+.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:2500;border-radius:50%;transform:translate(-50%,-50%)}
+.cursor-dot{width:8px;height:8px;background:var(--accent)}
+.cursor-ring{width:36px;height:36px;border:1.5px solid rgba(245,158,11,.55);transition:width .25s,height .25s}
+.cursor-ring.grow{width:64px;height:64px}
+@media(pointer:coarse){.cursor-dot,.cursor-ring{display:none}}
+/* loader */
+#loader{position:fixed;inset:0;background:var(--bg);z-index:3000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .7s,visibility .7s}
+#loader.done{opacity:0;visibility:hidden}
+#loader .pct{font-family:'Syne';font-size:80px;font-weight:800;line-height:1}
+#loader .bar{width:240px;height:2px;background:#222} #loader .bar i{display:block;height:100%;width:0;background:var(--accent)}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;border-bottom:1px solid transparent;transition:background .3s,border-color .3s}
+nav.scrolled{background:rgba(10,10,10,.85);backdrop-filter:blur(18px);border-bottom-color:var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{font-family:'Syne';font-weight:800;font-size:18px;display:flex;align-items:center;gap:10px;letter-spacing:.02em}
+.logo-mark{width:34px;height:34px;background:var(--accent);color:var(--ink);display:grid;place-items:center;border-radius:9px;font-size:16px}
+.logo em{font-style:normal;color:var(--accent)}
+.nav-links{display:flex;gap:34px;font-size:14px;font-weight:500;color:var(--muted)}
+.nav-links a{position:relative;padding:4px 0}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--accent);transition:width .3s}
+.nav-links a:hover{color:var(--text)}.nav-links a:hover::after{width:100%}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:var(--ink);font-weight:700;font-size:15px;padding:15px 28px;border-radius:99px;border:none;cursor:pointer;transition:transform .3s var(--ease),background .3s,box-shadow .3s;white-space:nowrap}
+.btn:hover{background:var(--accent-hover);transform:translateY(-2px);box-shadow:0 16px 36px rgba(245,158,11,.28)}
+.btn svg{width:16px;height:16px}
+.btn-outline{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,.22)}
+.btn-outline:hover{background:var(--text);color:var(--ink);box-shadow:none}
+.btn-dark{background:var(--ink);color:var(--text)}
+.btn-dark:hover{background:#222;color:var(--text);box-shadow:none}
+.btn-sm{padding:11px 22px;font-size:14px}
+/* ============ HERO (centered, inline image pills) ============ */
+.hero{padding:170px 0 70px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(245,158,11,.12),transparent 65%);top:-350px;left:50%;transform:translateX(-50%);pointer-events:none}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(245,158,11,.3);background:rgba(245,158,11,.07);padding:9px 16px;border-radius:99px}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 4px rgba(34,197,94,.18)}
+h1{font-family:'Syne';font-weight:800;font-size:clamp(52px,8.5vw,118px);line-height:.96;letter-spacing:-.025em;margin:28px auto 24px;max-width:1050px}
+h1 .serif{color:var(--accent);font-weight:500;font-size:.88em}
+.pill-img{display:inline-block;width:118px;height:54px;border-radius:99px;object-fit:cover;vertical-align:middle;margin:0 10px;border:2px solid rgba(255,255,255,.15);transition:transform .4s var(--ease)}
+.pill-img:hover{transform:scale(1.08) rotate(-2deg)}
+.hero-sub{font-size:18px;color:var(--muted);max-width:620px;margin:0 auto;line-height:1.7}
+.hero-sub strong{color:var(--text);font-weight:600}
+.hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:38px}
+.hero-strip{display:grid;grid-template-columns:1.2fr .8fr 1fr;gap:18px;margin-top:64px;text-align:left;perspective:1000px}
+.hstrip{position:relative;border-radius:18px;overflow:hidden;background:#1a1a1a;height:320px;transform-style:preserve-3d;transition:transform .35s var(--ease);will-change:transform}
+.hstrip img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.hstrip:hover img{transform:scale(1.06)}
+.hstrip .cap{position:absolute;left:16px;bottom:16px;background:rgba(10,10,10,.8);backdrop-filter:blur(8px);padding:9px 14px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:.05em}
+.hstrip .cap b{color:var(--accent)}
+/* marquee */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0;overflow:hidden;white-space:nowrap;background:var(--bg2)}
+.marquee-track{display:inline-flex;gap:48px;animation:scroll 26s linear infinite;padding-right:48px}
+.marquee-track span{font-family:'Syne';font-weight:700;font-size:22px;display:inline-flex;align-items:center;gap:48px}
+.marquee-track .o{color:transparent;-webkit-text-stroke:1.2px rgba(255,255,255,.45)}
+.marquee-track .dot{color:var(--accent);font-size:14px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+/* sections */
+section{padding:110px 0;position:relative}
+.sec-top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:56px;flex-wrap:wrap}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:12px}
+.kicker::before{content:"";width:36px;height:2px;background:var(--accent)}
+h2{font-family:'Syne';font-weight:800;font-size:clamp(36px,4.5vw,58px);line-height:1.02;letter-spacing:-.02em;margin-top:16px}
+h2 .serif{color:var(--accent);font-weight:500}
+.sec-desc{color:var(--muted);max-width:420px;font-size:16px;line-height:1.7}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:36px 28px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:none}
+.stat b{font-family:'Syne';font-size:44px;font-weight:800;display:block;line-height:1}
+.stat b em{color:var(--accent);font-style:normal}
+.stat span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-weight:600}
+/* ============ WORK (staggered editorial) ============ */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:48px}
+.filter{background:transparent;border:1px solid var(--line);color:var(--muted);padding:10px 20px;border-radius:99px;font-weight:600;font-size:14px;cursor:pointer;transition:all .25s}
+.filter:hover{color:var(--text);border-color:rgba(255,255,255,.35)}
+.filter.active{background:var(--text);color:var(--ink);border-color:var(--text)}
+.work-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px 32px}
+.witem{position:relative;border-radius:18px;overflow:hidden;background:#1a1a1a;cursor:pointer;aspect-ratio:4/5}
+.witem:nth-child(even){margin-top:88px}
+.witem.wide{grid-column:span 2;aspect-ratio:16/9}
+.witem img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.witem:hover img{transform:scale(1.07)}
+.witem .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.12) 45%,transparent 70%)}
+.witem .meta{position:absolute;left:0;right:0;bottom:0;padding:26px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.witem .meta h3{font-family:'Syne';font-size:22px;line-height:1.15;margin-bottom:6px}
+.witem .meta p{font-size:13px;color:rgba(255,255,255,.65)}
+.witem .idx{position:absolute;top:18px;left:20px;font-family:'Syne';font-weight:800;font-size:14px;background:rgba(10,10,10,.6);backdrop-filter:blur(6px);padding:6px 12px;border-radius:99px}
+.witem .arrow{width:46px;height:46px;flex:0 0 46px;border-radius:50%;background:var(--accent);color:var(--ink);display:grid;place-items:center;transform:translateY(8px);opacity:0;transition:all .35s var(--ease)}
+.witem:hover .arrow{transform:none;opacity:1}
+.witem .arrow svg{width:18px;height:18px}
+.witem.hide{display:none}
+/* ============ SERVICES (accordion) ============ */
+.services{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.acc{border-top:1px solid var(--line)}
+.acc:last-child{border-bottom:1px solid var(--line)}
+.acc-head{width:100%;background:none;border:none;color:var(--text);display:grid;grid-template-columns:80px 1fr auto;gap:24px;align-items:center;padding:36px 16px;cursor:pointer;text-align:left;transition:background .3s,padding .3s}
+.acc-head:hover{background:var(--surface);padding-left:28px}
+.acc-num{font-family:'Syne';font-weight:800;font-size:15px;color:var(--accent)}
+.acc-head h3{font-family:'Syne';font-size:clamp(24px,3vw,38px);line-height:1.05}
+.acc-icon{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:all .35s var(--ease)}
+.acc-icon svg{width:20px;height:20px}
+.acc.open .acc-icon{background:var(--accent);border-color:var(--accent);color:var(--ink);transform:rotate(45deg)}
+.acc-panel{max-height:0;overflow:hidden;transition:max-height .5s var(--ease)}
+.acc-body{display:grid;grid-template-columns:80px 1fr 1fr;gap:24px;padding:0 16px 40px}
+.acc-body .spacer{display:none}
+.acc-body p{color:var(--muted);font-size:16px;line-height:1.75;max-width:520px}
+.acc-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.acc-tags span{font-size:12px;font-weight:600;border:1px solid var(--line);padding:7px 13px;border-radius:99px;color:var(--muted)}
+.acc-cta{margin-top:22px}
+/* ============ PROCESS (4 columns) ============ */
+.proc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-bottom:64px}
+.proc{padding:38px 30px;border-left:1px solid var(--line);position:relative;transition:background .3s}
+.proc:first-child{border-left:none}
+.proc:hover{background:var(--surface)}
+.proc .big-n{font-family:'Syne';font-weight:800;font-size:76px;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(245,158,11,.55);margin-bottom:22px}
+.proc h4{font-family:'Syne';font-size:19px;margin-bottom:10px}
+.proc p{color:var(--muted);font-size:14px;line-height:1.65}
+.proc .tools{margin-top:18px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+/* before/after */
+.ba{position:relative;height:500px;border-radius:22px;overflow:hidden;border:1px solid var(--line);user-select:none;touch-action:none;background:#1a1a1a}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba .before-img{filter:none}
+.ba .after-wrap{position:absolute;inset:0;clip-path:inset(0 0 0 50%)}
+.ba .after-wrap img{filter:none}
+.ba .handle{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;transform:translateX(-50%);z-index:5}
+.ba .knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:52px;height:52px;background:#fff;color:#000;border-radius:50%;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.ba .knob svg{width:22px;height:22px}
+.ba .lbl{position:absolute;top:20px;z-index:4;font-size:12px;font-weight:800;letter-spacing:.12em;background:rgba(0,0,0,.65);backdrop-filter:blur(6px);padding:8px 14px;border-radius:99px}
+.ba .lbl.l{left:20px}.ba .lbl.r{right:20px;background:var(--accent);color:var(--ink)}
+.ba-cap{display:flex;justify-content:space-between;margin-top:16px;color:var(--muted);font-size:14px;flex-wrap:wrap;gap:10px}
+/* ============ ABOUT (cream) ============ */
+.about{background:var(--cream);color:var(--ink)}
+.about .kicker{color:#B45309}.about .kicker::before{background:#B45309}
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+.portrait{position:relative}
+.portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:22px}
+.portrait::after{content:"";position:absolute;inset:0;border:2px solid var(--accent);border-radius:22px;transform:translate(16px,16px);z-index:-1}
+.portrait .stamp{position:absolute;bottom:-18px;left:-18px;background:var(--ink);color:var(--text);padding:16px 20px;border-radius:14px;font-family:'Syne';font-weight:700;font-size:14px;line-height:1.35}
+.portrait .stamp span{color:var(--accent)}
+.about h2{color:var(--ink)}.about h2 .serif{color:#B45309}
+.about p{color:var(--ink-muted);font-size:17px;line-height:1.75;margin-top:18px}
+.about-list{margin-top:28px;display:grid;gap:14px}
+.about-list div{display:flex;gap:14px;align-items:flex-start;font-weight:600;font-size:15px}
+.about-list svg{width:22px;height:22px;flex:0 0 22px;color:#B45309;margin-top:2px}
+.signature{font-family:'Lora',serif;font-style:italic;font-size:28px;margin-top:28px;color:var(--ink)}
+/* benefits table */
+.bene-grid{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.bene{padding:40px 36px;border-left:1px solid var(--line);border-top:1px solid var(--line);transition:background .3s}
+.bene:nth-child(-n+2){border-top:none}
+.bene:nth-child(odd){border-left:none}
+.bene:hover{background:var(--surface)}
+.bene .ic{width:48px;height:48px;border-radius:13px;background:rgba(245,158,11,.12);color:var(--accent);display:grid;place-items:center;margin-bottom:20px}
+.bene .ic svg{width:22px;height:22px}
+.bene b{font-family:'Syne';font-size:19px;display:block;margin-bottom:10px}
+.bene p{color:var(--muted);font-size:14px;line-height:1.65}
+/* CTA amber */
+.cta{background:var(--accent);color:var(--ink);padding:100px 0;text-align:center;position:relative;overflow:hidden}
+.cta h2{color:var(--ink);font-size:clamp(40px,6vw,78px);max-width:920px;margin:0 auto}
+.cta h2 .serif{color:#fff}
+.cta p{max-width:560px;margin:22px auto 38px;font-size:17px;color:rgba(13,13,13,.75);font-weight:500}
+.cta .big-word{position:absolute;font-family:'Syne';font-weight:800;font-size:170px;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(13,13,13,.14);bottom:-55px;left:50%;transform:translateX(-50%);white-space:nowrap;pointer-events:none}
+/* contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px}
+.c-link{display:flex;justify-content:space-between;align-items:center;padding:22px 4px;border-bottom:1px solid var(--line);font-weight:600;font-size:16px;transition:padding .3s,color .3s}
+.c-link:hover{padding-left:14px;color:var(--accent)}
+.c-link small{display:block;color:var(--muted);font-weight:500;font-size:13px;margin-top:2px}
+.c-link svg{width:20px;height:20px;flex:0 0 20px}
+.field{margin-bottom:26px}
+.field label{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.field input,.field select,.field textarea{width:100%;background:transparent;border:none;border-bottom:1.5px solid var(--line);padding:12px 2px;color:var(--text);font-family:'Inter';font-size:16px;transition:border-color .3s;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-bottom-color:var(--accent)}
+.field select option{background:#161616}
+/* footer */
+footer{padding:70px 0 0;border-top:1px solid var(--line);overflow:hidden}
+.foot-grid{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;padding-bottom:50px}
+.foot-grid p{color:var(--muted);font-size:14px;max-width:340px;margin-top:14px;line-height:1.7}
+.foot-links{display:flex;gap:60px}
+.foot-links h5{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:16px}
+.foot-links a{display:block;color:var(--muted);font-size:14px;margin-bottom:10px}
+.foot-links a:hover{color:var(--accent)}
+.giant{font-family:'Syne';font-weight:800;font-size:clamp(56px,10.5vw,140px);line-height:.85;text-align:center;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.16);user-select:none;white-space:nowrap}
+.copyright{border-top:1px solid var(--line);padding:22px 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--faint);font-size:13px}
+/* lightbox */
+#lightbox{position:fixed;inset:0;background:rgba(5,5,5,.93);backdrop-filter:blur(10px);z-index:1500;display:none;place-items:center;padding:24px}
+#lightbox.open{display:grid}
+.lb{max-width:880px;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:grid;grid-template-columns:1.2fr .8fr}
+.lb img{width:100%;height:100%;object-fit:cover;min-height:420px}
+.lb-body{padding:36px}
+.lb-body h3{font-family:'Syne';font-size:26px;margin:10px 0}
+.lb-body p{color:var(--muted);font-size:15px;line-height:1.7}
+.lb-body .tools{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-top:18px}
+.lb-close{position:absolute;top:24px;right:24px;width:48px;height:48px;border-radius:50%;background:var(--text);color:var(--ink);border:none;cursor:pointer;display:grid;place-items:center}
+/* reveal */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+/* responsive */
+@media(max-width:1000px){
+  .hero-strip{grid-template-columns:1fr 1fr}.hstrip:last-child{display:none}
+  .proc-grid{grid-template-columns:1fr 1fr}.proc{border-top:1px solid var(--line)}.proc:nth-child(-n+2){border-top:none}.proc:nth-child(odd){border-left:none}
+  .about-grid,.contact-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}.stat{border-top:1px solid var(--line)}
+  .acc-body{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .lb{grid-template-columns:1fr}
+  .pill-img{width:84px;height:42px}
+}
+@media(max-width:600px){
+  .wrap{padding:0 20px}
+  .work-grid{grid-template-columns:1fr}.witem.wide{grid-column:span 1;aspect-ratio:4/5}.witem:nth-child(even){margin-top:0}
+  .bene-grid{grid-template-columns:1fr}.bene{border-left:none;border-top:1px solid var(--line)}.bene:first-child{border-top:none}
+  .proc-grid{grid-template-columns:1fr}.proc{border-left:none;border-top:1px solid var(--line)}.proc:first-child{border-top:none}
+  .hero-strip{grid-template-columns:1fr}.hstrip{height:260px}
+  section{padding:80px 0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div id="progress"></div>
+<div class="cursor-dot" id="cDot"></div><div class="cursor-ring" id="cRing"></div>
+<div id="loader"><div class="pct"><span id="pctNum">0</span><span class="accent">%</span></div><div class="bar"><i id="loadBar"></i></div><div class="muted" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase">Sharjeel Visuals</div></div>
+
+<nav id="nav"><div class="wrap nav-in">
+  <a class="logo" href="#top"><span class="logo-mark">S</span>SHARJEEL<em>VISUALS</em></a>
+  <div class="nav-links"><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+  <a class="btn btn-sm magnetic" href="#contact">Get a Quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+</div></nav>
+
+<!-- HERO -->
+<header class="hero" id="top"><div class="wrap">
+  <span class="eyebrow"><i></i> AI Product Visual Designer — 1+ Year Experience</span>
+  <h1>PRODUCT <img class="pill-img" src="images/41-viva-freshness.jpg" alt="Viva Juice product ad visual"> VISUALS<br>THAT <span class="serif">sell.</span> <img class="pill-img" src="images/36-jewelry-love-detail.jpg" alt="Jewelry product ad visual"></h1>
+  <p class="hero-sub">I turn simple product photos into <strong>premium ad visuals</strong> for fashion, beauty and e-commerce brands — using AI, Photoshop and Canva. No photoshoot. No waiting weeks.</p>
+  <div class="hero-cta">
+    <a class="btn magnetic" href="#work">View Selected Work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+    <a class="btn btn-outline magnetic" href="mailto:sharjeelahmad21759@gmail.com?subject=Quote%20Request%20—%20Sharjeel%20Visuals">Start a Project</a>
+  </div>
+  <div class="hero-strip">
+    <div class="hstrip"><img src="images/08-gown-front.jpg" alt="AI fashion model image"><span class="cap"><b>01</b> — AI Fashion Model</span></div>
+    <div class="hstrip"><img src="images/05-black-tracksuit-night.jpg" alt="Black tracksuit night model"><span class="cap"><b>02</b> — Product Ad</span></div>
+    <div class="hstrip"><img src="images/17-crafted-to-move-sandals.jpg" alt="Woven sandals product ad visual"><span class="cap"><b>03</b> — Product Ad</span></div>
+  </div>
+</div></header>
+
+<div class="marquee"><div class="marquee-track" id="marquee"></div></div>
+
+<div class="wrap"><div class="stats">
+  <div class="stat"><b><span data-count="1">0</span><em>+</em></b><span>Year Experience</span></div>
+  <div class="stat"><b><span data-count="42">0</span><em>+</em></b><span>Concepts Created</span></div>
+  <div class="stat"><b><span data-count="3">0</span></b><span>Core Services</span></div>
+  <div class="stat"><b><span data-count="100">0</span><em>%</em></b><span>Original Work</span></div>
+</div></div>
+
+<!-- WORK -->
+<section id="work"><div class="wrap">
+  <div class="sec-top reveal">
+    <div><span class="kicker">Selected Work</span><h2>Work that <span class="serif">sells.</span></h2></div>
+    <p class="sec-desc">Selected work & concept samples across product ads, fashion models and lifestyle scenes. Real-brand pieces are practice concepts — not official campaigns.</p>
+  </div>
+  <div class="filters" id="filters"></div>
+  <div class="work-grid" id="workGrid"></div>
+</div></section>
+
+<!-- SERVICES (accordion) -->
+<section class="services" id="services"><div class="wrap">
+  <div class="sec-top reveal">
+    <div><span class="kicker">What I Do</span><h2>Three services.<br><span class="serif">One goal — sales.</span></h2></div>
+    <p class="sec-desc">Every project starts with a free quote. Contact me for pricing and other work — no fixed packages, no surprises. Click a service to expand.</p>
+  </div>
+  <div id="accordion">
+    <div class="acc reveal"><button class="acc-head" aria-expanded="false"><span class="acc-num">/ 01</span><h3>Product Ad Visuals</h3><span class="acc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="acc-panel"><div class="acc-body"><span></span><div><p>Turn a simple product photo into a premium ad poster — studio lighting, lifestyle scenes and luxury staging that make your product look expensive.</p><div class="acc-tags"><span>Streetwear</span><span>FMCG & Food</span><span>E-commerce</span><span>Luxury Staging</span></div><a class="btn btn-sm acc-cta" href="#contact">Get a Quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a></div><div></div></div></div></div>
+    <div class="acc reveal"><button class="acc-head" aria-expanded="false"><span class="acc-num">/ 02</span><h3>AI Fashion Model Images</h3><span class="acc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="acc-panel"><div class="acc-body"><span></span><div><p>Flat-lay clothing transformed into realistic model-wearing images. Multiple poses and scenes, with Instagram and story sizes included.</p><div class="acc-tags"><span>Flat-lay → Model</span><span>Front & Back</span><span>Story Crops</span></div><a class="btn btn-sm acc-cta" href="#contact">Get a Quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a></div><div></div></div></div></div>
+    <div class="acc reveal"><button class="acc-head" aria-expanded="false"><span class="acc-num">/ 03</span><h3>Static Ads & Social Designs</h3><span class="acc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="acc-panel"><div class="acc-body"><span></span><div><p>Scroll-stopping static ads and social media designs built from your product photos — clean editorial typography, ready to post anywhere.</p><div class="acc-tags"><span>Social Posts</span><span>Pinterest Pins</span><span>Ad Creatives</span></div><a class="btn btn-sm acc-cta" href="#contact">Get a Quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a></div><div></div></div></div></div>
+  </div>
+</div></section>
+
+<!-- PROCESS -->
+<section id="process"><div class="wrap">
+  <div class="sec-top reveal">
+    <div><span class="kicker">How I Work</span><h2>From raw photo<br>to <span class="serif">final ad.</span></h2></div>
+    <p class="sec-desc">A transparent 4-step workflow. You always know what happens to your product photo — and why the result looks premium.</p>
+  </div>
+  <div class="proc-grid reveal">
+    <div class="proc"><div class="big-n">01</div><h4>You send a raw photo</h4><p>Any product photo works — a phone photo, a flat-lay, or a cutout. No studio, no models, no logistics.</p><div class="tools">Input — Your Photo</div></div>
+    <div class="proc"><div class="big-n">02</div><h4>AI creates the concept</h4><p>AI builds the scene, lighting and — for clothing — realistic model images with natural fabric and fit.</p><div class="tools">AI Generation</div></div>
+    <div class="proc"><div class="big-n">03</div><h4>Photoshop makes it real</h4><p>Retouching, color grading, shadows and detail work so the final image looks photographed, not generated.</p><div class="tools">Adobe Photoshop</div></div>
+    <div class="proc"><div class="big-n">04</div><h4>Canva finishes the layout</h4><p>Clean typography and composition, delivered in every size you need — ready to post, print or run as an ad.</p><div class="tools">Canva — Delivery</div></div>
+  </div>
+  <div class="reveal">
+    <div class="ba" id="ba">
+      <img class="before-img" src="images/02-dior-sauvage-raw.jpg" alt="Raw Dior Sauvage product photo">
+      <div class="after-wrap" id="baAfter"><img src="images/15-dior-wild-at-heart.jpg" alt="Finished Dior Sauvage Wild at Heart ad visual"></div>
+      <span class="lbl l">RAW PHOTO</span><span class="lbl r">FINAL AD</span>
+      <div class="handle" id="baHandle"><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span></div>
+    </div>
+    <div class="ba-cap"><span>Drag the handle — left is the raw product photo, right is the finished ad visual.</span><span>Dior Sauvage · Raw → Wild at Heart · AI + Photoshop + Canva</span></div>
+  </div>
+</div></section>
+
+<!-- ABOUT -->
+<section class="about" id="about"><div class="wrap about-grid">
+  <div class="portrait reveal">
+    <img src="images/sharjeel-portrait.jpg" alt="Sharjeel Khan — AI Product Visual Designer">
+    <div class="stamp">SHARJEEL KHAN<br><span>AI Product Visual Designer</span></div>
+  </div>
+  <div class="reveal">
+    <span class="kicker">About Me</span>
+    <h2>Designing visuals<br>brands are <span class="serif">proud to post.</span></h2>
+    <p>I'm Sharjeel Khan, founder of Sharjeel Visuals. For over a year I've helped clothing, product and e-commerce brands look premium online — without expensive photoshoots or long waits.</p>
+    <p>My approach is simple: AI for speed and creativity, Photoshop for realism, Canva for clean design. The result is work that looks like it came from a full creative studio.</p>
+    <div class="about-list">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Fast turnaround — days, not weeks</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>No photoshoot needed — send any product photo</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Ready-to-post files in every size you need</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Honest process — you see raw → final, always</div>
+    </div>
+    <div class="signature">— Sharjeel</div>
+    <a class="btn btn-dark magnetic" href="#contact">Work With Me <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+  </div>
+</div></section>
+
+<!-- BENEFITS -->
+<section><div class="wrap">
+  <div class="sec-top reveal">
+    <div><span class="kicker">Why It Matters</span><h2>Built for <span class="serif">your bottom line.</span></h2></div>
+    <p class="sec-desc">Good visuals aren't decoration — they're the difference between a scroll-past and a sale.</p>
+  </div>
+  <div class="bene-grid reveal">
+    <div class="bene"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div><b>Save Photoshoot Costs</b><p>No studio, models or photographer. Premium visuals for a fraction of a shoot.</p></div>
+    <div class="bene"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><b>Faster Turnaround</b><p>AI-assisted workflow delivers in days — launch campaigns when you need to.</p></div>
+    <div class="bene"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></div><b>More Clicks & Sales</b><p>Scroll-stopping ads with professional lighting and layout people actually notice.</p></div>
+    <div class="bene"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.2H22l-6 4.4 2.3 7.4-6.3-4.6-6.3 4.6L8 13.6 2 9.2h7.6L12 2z"/></svg></div><b>Premium Brand Look</b><p>Look like an established brand from day one — consistent, editorial, trustworthy.</p></div>
+  </div>
+</div></section>
+
+<!-- CTA -->
+<div class="cta"><div class="wrap" style="position:relative;z-index:2">
+  <h2>Let's create something people <span class="serif">can't scroll past.</span></h2>
+  <p>Send your product photo today and get a quote with timeline — free, no commitment.</p>
+  <a class="btn btn-dark magnetic" href="#contact" style="font-size:16px;padding:18px 36px">Get My Free Quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+</div><div class="big-word">SHARJEEL VISUALS</div></div>
+
+<!-- CONTACT -->
+<section id="contact"><div class="wrap contact-grid">
+  <div class="reveal">
+    <span class="kicker">Contact</span>
+    <h2>Start your<br><span class="serif">project.</span></h2>
+    <p class="sec-desc" style="margin-top:18px">Tell me about your product and what you need. I reply with a quote and timeline. Contact for pricing and other work.</p>
+    <div style="margin-top:36px">
+      <a class="c-link" href="mailto:sharjeelahmad21759@gmail.com"><span>Email<small>sharjeelahmad21759@gmail.com</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+      <a class="c-link" href="https://www.fiverr.com/s/wbDl2ko" target="_blank" rel="noopener"><span>Fiverr<small>@sakvisuals — order directly</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+      <a class="c-link" href="https://pin.it/4LjWb1Awe" target="_blank" rel="noopener"><span>Pinterest<small>@sharjeelvisuals</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+      <a class="c-link" href="https://www.instagram.com/sak.visualsofficial/" target="_blank" rel="noopener"><span>Instagram<small>@sak.visualsofficial</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+    </div>
+  </div>
+  <form class="reveal" id="quoteForm">
+    <div class="field"><label for="fName">Your Name / Brand</label><input id="fName" type="text" placeholder="e.g. Ahmed — Urban Threads" required></div>
+    <div class="field"><label for="fEmail">Email Address</label><input id="fEmail" type="email" placeholder="you@brand.com" required></div>
+    <div class="field"><label for="fService">Service Needed</label><select id="fService"><option>Product Ad Visuals</option><option>AI Fashion Model Images</option><option>Static Ads & Social Designs</option><option>Other Work</option></select></div>
+    <div class="field"><label for="fMsg">Project Details</label><textarea id="fMsg" rows="4" placeholder="Tell me about your product, quantity, and deadline…"></textarea></div>
+    <button class="btn magnetic" type="submit" style="width:100%;justify-content:center">Send Quote Request <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
+    <p class="muted" style="font-size:13px;margin-top:14px;text-align:center">Opens your email app with everything pre-filled. No spam, ever.</p>
+  </form>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="foot-grid">
+    <div><a class="logo" href="#top"><span class="logo-mark">S</span>SHARJEEL<em>VISUALS</em></a><p>AI Product Visual Designer helping fashion, beauty and e-commerce brands look premium — with AI, Photoshop and Canva.</p></div>
+    <div class="foot-links">
+      <div><h5>Menu</h5><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#about">About</a></div>
+      <div><h5>Connect</h5><a href="https://www.fiverr.com/s/wbDl2ko" target="_blank" rel="noopener">Fiverr</a><a href="https://pin.it/4LjWb1Awe" target="_blank" rel="noopener">Pinterest</a><a href="https://www.instagram.com/sak.visualsofficial/" target="_blank" rel="noopener">Instagram</a><a href="mailto:sharjeelahmad21759@gmail.com">Email</a></div>
+    </div>
+  </div>
+  <div class="giant">SHARJEEL VISUALS</div>
+  <div class="copyright"><span>© 2026 Sharjeel Visuals. All rights reserved.</span><span>Sample concepts are practice work, not affiliated with any real brands.</span></div>
+</div></footer>
+
+<div id="lightbox"><button class="lb-close" id="lbClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="20" height="20"><path d="M18 6L6 18M6 6l12 12"/></svg></button><div class="lb"><img id="lbImg" src="" alt=""><div class="lb-body"><span class="kicker" id="lbCat"></span><h3 id="lbTitle"></h3><p id="lbDesc"></p><div class="tools" id="lbTools"></div><a class="btn btn-sm" href="#contact" id="lbCta" style="margin-top:26px">I Want This Style <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a></div></div></div>
+
+<script>
+const WORK=[
+ {t:"Audionic Headphones — Before / After",c:"Before/After",img:"images/07-audionic-before-after.jpg",tools:"AI + Photoshop + Canva",d:"Raw product photo transformed into a premium dark studio ad with gold ribbon flow and pedestal staging.",size:"wide"},
+ {t:"Autumn Floral Gown — Front",c:"AI Fashion Models",img:"images/08-gown-front.jpg",tools:"AI + Photoshop",d:"Tiered floral gown on an AI model — realistic fabric, drape and studio lighting. Front view.",size:""},
+ {t:"Crafted to Move — Woven Sandals",c:"Product Ads",img:"images/17-crafted-to-move-sandals.jpg",tools:"AI + Photoshop + Canva",d:"Woven leather sandals on travertine staging with warm editorial typography.",size:""},
+ {t:"Viva Juice — Strawberry Burst",c:"Product Ads",img:"images/32-viva-juice.jpg",tools:"AI + Photoshop + Canva",d:"Invented juice brand can with splash, strawberries and condensation. Burst Into Flavor.",size:""},
+ {t:"Viva Juice — Freshness in Every Moment",c:"Product Ads",img:"images/41-viva-freshness.jpg",tools:"AI + Photoshop + Canva",d:"Viva Juice on a stone pedestal with warm light shadows. Freshness in Every Moment.",size:""},
+ {t:"Viva Juice — Strawberry Splash",c:"Product Ads",img:"images/42-viva-splash.jpg",tools:"AI + Photoshop",d:"Explosive red splash version — flying strawberries and droplets around the can.",size:""},
+ {t:"Jewelry — Love, in Every Detail",c:"Product Ads",img:"images/36-jewelry-love-detail.jpg",tools:"AI + Photoshop",d:"Gold heart necklace, bracelet and pendant on pink silk and marble. Luxury staging.",size:""},
+ {t:"Tulip — Organic Soap",c:"Product Ads",img:"images/40-tulip-soap.jpg",tools:"AI + Photoshop + Canva",d:"Minimal soap pack with leaf shadows and warm plaster background. Calm, premium, invented brand.",size:""},
+ {t:"Audionic — Sound in Motion",c:"Product Ads",img:"images/38-audionic-sound-motion.jpg",tools:"AI + Photoshop + Canva",d:"Cream headphones with gold ribbon flow on a dark pedestal. Comfort, craft, sound.",size:""},
+ {t:"Pink Sneaker — Before / After",c:"Before/After",img:"images/10-pink-sneaker-before-after.jpg",tools:"AI + Photoshop + Canva",d:"Raw sneaker photo to finished 'Move in Color' ad — clean layout, bold accent shape.",size:""},
+ {t:"Café Daydreams — Audionic Headphones",c:"Lifestyle",img:"images/12-cafe-headphones.jpg",tools:"AI + Photoshop",d:"Lifestyle model shot in natural café light — makes a product feel premium and real.",size:""},
+ {t:"Blue Cable-Knit Sweater",c:"AI Fashion Models",img:"images/21-cable-knit-sweater.jpg",tools:"AI + Photoshop",d:"Cable-knit sweater on a model by a stone wall — detailed knit texture, natural light. Sample concept.",size:""},
+ {t:"Plaid Shirt — Sunlit Minimalist",c:"AI Fashion Models",img:"images/22-plaid-shirt.jpg",tools:"AI + Photoshop",d:"Plaid shirt and jeans in window light — pattern alignment and fit look real.",size:""},
+ {t:"Café Terrace — Quarter-Zip Model",c:"AI Fashion Models",img:"images/25-cafe-terrace-quarterzip.jpg",tools:"AI + Photoshop",d:"The flat-lay quarter-zip, now worn by a model at a café terrace. Raw to final, proven.",size:""},
+ {t:"Sandals on Feet — Make Every Step Count",c:"Lifestyle",img:"images/33-sandals-on-feet.jpg",tools:"AI + Photoshop + Canva",d:"Woven sandals on feet in the city — Style in Motion. Lifestyle proof for the product shot.",size:""},
+ {t:"Black Tracksuit — Night Arrival",c:"AI Fashion Models",img:"images/05-black-tracksuit-night.jpg",tools:"AI + Photoshop",d:"Gold-embroidered tracksuit in a cinematic night scene with wet-pavement reflections.",size:"wide"},
+ {t:"Autumn Floral Gown — Back",c:"AI Fashion Models",img:"images/09-gown-back.jpg",tools:"AI + Photoshop",d:"Back view in a moody studio — shows dress construction honestly for a full listing.",size:""},
+ {t:"Built to Move — Streetwear Cover",c:"AI Fashion Models",img:"images/11-built-to-move.jpg",tools:"AI + Photoshop + Canva",d:"Editorial streetwear cover with giant typography and a realistic AI model. Sample concept — placeholder fixed.",size:""},
+ {t:"Camel Hoodie + Joggers — Hanging",c:"Product Ads",img:"images/23-camel-hoodie-hanging.jpg",tools:"AI + Photoshop",d:"Hoodie and joggers on hangers with consistent shield logo — clean product final.",size:""},
+ {t:"Daksh — It All Starts With a Potato",c:"Product Ads",img:"images/34-daksh-potato-poster.jpg",tools:"AI + Photoshop + Canva",d:"Raw potato chips poster with floating potatoes. Raw, fresh, ready to fry.",size:""},
+ {t:"Daksh — Raw Potato Chips Pack",c:"Product Ads",img:"images/24-daksh-raw-pack.jpg",tools:"AI + Photoshop + Canva",d:"Pack design on white background — gluten free, ready to fry. Sample concept.",size:""},
+ {t:"EarBuds — Pure Sound, Pure Design",c:"Product Ads",img:"images/39-earbuds-pure-design.jpg",tools:"AI + Photoshop + Canva",d:"Cream light version — the light counterpart to the dark EarBuds poster. Simplicity you can feel.",size:""},
+ {t:"Motion, Refined — Tracksuit",c:"AI Fashion Models",img:"images/13-motion-refined.jpg",tools:"AI + Photoshop",d:"Light-blue tracksuit with motion-blur concept and refined studio styling.",size:""},
+ {t:"EarBuds — Dark Poster",c:"Product Ads",img:"images/14-earbuds-dark-poster.jpg",tools:"AI + Photoshop + Canva",d:"'Simplicity you can feel.' Dark premium tech poster built from a raw cutout.",size:""},
+ {t:"Tan Hoodie — Night Street",c:"Lifestyle",img:"images/18-tan-hoodie-night.jpg",tools:"AI + Photoshop",d:"Night street lifestyle shot for a tan hoodie and cargo set. Cinematic, urban mood.",size:""},
+ {t:"Pond's Pure Detox — Before / After",c:"Before/After",img:"images/06-ponds-before-after.jpg",tools:"AI + Photoshop",d:"Raw tube to charcoal-splash premium ad. Sample concept — not affiliated with Pond's.",size:"wide"},
+ {t:"Pond's — Detox the Day",c:"Product Ads",img:"images/35-ponds-detox-the-day.jpg",tools:"AI + Photoshop + Canva",d:"Tube on a charcoal pedestal with powder ring. Deep purity, powerful charcoal. Sample concept.",size:""},
+ {t:"Pond's — Reset Your Skin",c:"Product Ads",img:"images/37-ponds-reset-skin.jpg",tools:"AI + Photoshop + Canva",d:"Vertical editorial type with charcoal explosion. Charcoal power, pure detox. Sample concept.",size:""},
+ {t:"White Hoodie — Urban Sunset",c:"AI Fashion Models",img:"images/30-white-hoodie-sunset.jpg",tools:"AI + Photoshop",d:"White hoodie and joggers on steps at sunset with wing logo. Sample concept.",size:""},
+ {t:"Triptych — Varsity / Bag / Kurta",c:"Lifestyle",img:"images/29-triptych-collage.jpg",tools:"AI + Photoshop + Canva",d:"Three-panel range collage: men's varsity, women's bag styling and red embroidered kurta.",size:"wide"},
+ {t:"Mogu Mogu — Mango Moment",c:"Lifestyle",img:"images/28-mogu-mogu-mango.jpg",tools:"AI + Photoshop",d:"Sunlit lifestyle shot of a woman drinking mango juice. Sample concept — not affiliated with Mogu Mogu.",size:""},
+ {t:"Varsity Never Fades",c:"Product Ads",img:"images/31-varsity-never-fades.jpg",tools:"AI + Photoshop + Canva",d:"Collegiate sweatshirt poster with inset model. Sample concept — not affiliated with any brand.",size:""},
+ {t:"Dior Sauvage — Wild at Heart",c:"Product Ads",img:"images/15-dior-wild-at-heart.jpg",tools:"AI + Photoshop + Canva",d:"Rocky-coast luxury poster built from a raw bottle photo. Sample concept — not affiliated with Dior.",size:""},
+ {t:"Dior Sauvage — Timeless Elegance",c:"Product Ads",img:"images/26-dior-timeless-elegance.jpg",tools:"AI + Photoshop + Canva",d:"Light elegant poster — live the wild way. Sample concept — not affiliated with Dior.",size:""},
+ {t:"Form. Move. Repeat. — Sneaker Ad",c:"Product Ads",img:"images/16-form-move-repeat.jpg",tools:"AI + Photoshop + Canva",d:"Everyday-motion sneaker ad with feature icons. Sample concept — not affiliated with any brand.",size:""},
+ {t:"Maggi — Flavour in Every Twist",c:"Product Ads",img:"images/01-maggi-flavour-twist.jpg",tools:"AI + Photoshop + Canva",d:"Masala noodle ad with swirling noodles, chillies and podium staging. Sample concept — not affiliated with Maggi.",size:""},
+ {t:"Keep Moving — Sneaker Ad",c:"Product Ads",img:"images/19-keep-moving-sneaker.jpg",tools:"AI + Photoshop + Canva",d:"Bold sneaker ad with a giant swoosh backdrop. Sample concept — not affiliated with any brand.",size:""},
+ {t:"Fluffy Slippers — Step Into Softness",c:"Product Ads",img:"images/27-chanel-slippers.jpg",tools:"AI + Photoshop",d:"Fur slippers on silk waves. Sample concept — not affiliated with any brand.",size:""},
+ {t:"Dior Sauvage — Raw Product Photo",c:"Before/After",img:"images/02-dior-sauvage-raw.jpg",tools:"Raw Input",d:"The raw bottle photo before transformation — starting point for the Wild at Heart poster.",size:""},
+ {t:"Earbuds — Raw Cutout",c:"Before/After",img:"images/03-earbuds-raw.jpg",tools:"Raw Input",d:"Raw earbuds and case cutout before the dark poster treatment.",size:""},
+ {t:"Quarter-Zip + Cargo — Flat-Lay Raw",c:"Before/After",img:"images/04-quarterzip-cargo-flatlay.jpg",tools:"Raw Input",d:"Hanging flat-lay clothing photo — becomes the Café Terrace model image.",size:""},
+ {t:"Pond's Tube — Raw Product Photo",c:"Before/After",img:"images/20-ponds-raw.jpg",tools:"Raw Input",d:"Raw tube photo before the charcoal-splash premium treatment.",size:""},
+];
+const CATS=["All Work","Product Ads","AI Fashion Models","Lifestyle","Before/After"];
+const grid=document.getElementById('workGrid'),fil=document.getElementById('filters');
+CATS.forEach((c,i)=>{const b=document.createElement('button');b.className='filter'+(i===0?' active':'');b.textContent=c;b.onclick=()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');render(c)};fil.appendChild(b)});
+function render(cat){
+  grid.innerHTML='';
+  WORK.filter(w=>cat==='All Work'||w.c===cat).forEach((w,i)=>{
+    const el=document.createElement('div');el.className=`witem ${w.size} reveal in`;
+    el.innerHTML=`<img src="${w.img}" alt="${w.t}" loading="lazy"><div class="shade"></div><span class="idx">${String(i+1).padStart(2,'0')}</span><div class="meta"><div><h3>${w.t}</h3><p>${w.c} · ${w.tools}</p></div><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div>`;
+    el.onclick=()=>openLB(w);grid.appendChild(el);
+  });
+}
+render('All Work');
+// lightbox
+const lb=document.getElementById('lightbox');
+function openLB(w){document.getElementById('lbImg').src=w.img;document.getElementById('lbCat').textContent=w.c;document.getElementById('lbTitle').textContent=w.t;document.getElementById('lbDesc').textContent=w.d;document.getElementById('lbTools').textContent='Tools — '+w.tools;lb.classList.add('open')}
+document.getElementById('lbClose').onclick=()=>lb.classList.remove('open');
+document.getElementById('lbCta').onclick=()=>lb.classList.remove('open');
+lb.onclick=e=>{if(e.target===lb)lb.classList.remove('open')};
+// accordion
+document.querySelectorAll('.acc-head').forEach(head=>{
+  head.onclick=()=>{
+    const acc=head.parentElement,panel=acc.querySelector('.acc-panel'),open=acc.classList.contains('open');
+    document.querySelectorAll('.acc.open').forEach(a=>{a.classList.remove('open');a.querySelector('.acc-panel').style.maxHeight='0';a.querySelector('.acc-head').setAttribute('aria-expanded','false')});
+    if(!open){acc.classList.add('open');panel.style.maxHeight=panel.scrollHeight+'px';head.setAttribute('aria-expanded','true')}
+  };
+});
+// marquee
+const words=['PRODUCT ADS','AI FASHION MODELS','SOCIAL DESIGNS','AI + PHOTOSHOP + CANVA'];
+const seq=words.map((w,i)=>`<span class="${i%2?'o':''}">${w} <span class="dot"><svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></span></span>`).join('');
+document.getElementById('marquee').innerHTML=seq+seq+seq+seq;
+// loader
+let p=0;const iv=setInterval(()=>{p+=Math.random()*16;if(p>=100){p=100;clearInterval(iv);setTimeout(()=>document.getElementById('loader').classList.add('done'),300)}document.getElementById('pctNum').textContent=Math.floor(p);document.getElementById('loadBar').style.width=p+'%'},90);
+// nav + progress
+const nav=document.getElementById('nav'),prog=document.getElementById('progress');
+addEventListener('scroll',()=>{nav.classList.toggle('scrolled',scrollY>40);const h=document.documentElement;prog.style.width=(scrollY/(h.scrollHeight-innerHeight)*100)+'%'},{passive:true});
+// cursor
+const dot=document.getElementById('cDot'),ring=document.getElementById('cRing');let mx=0,my=0,rx=0,ry=0;
+addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px'});
+(function loop(){rx+=(mx-rx)*.14;ry+=(my-ry)*.14;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop)})();
+document.querySelectorAll('a,button,.witem,.acc-head').forEach(el=>{el.addEventListener('mouseenter',()=>ring.classList.add('grow'));el.addEventListener('mouseleave',()=>ring.classList.remove('grow'))});
+
+// hero 3D parallax (desktop pointer only, respects reduced motion)
+if(matchMedia('(pointer:fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const heroEl=document.querySelector('.hero');
+  heroEl.addEventListener('mousemove',e=>{
+    const x=e.clientX/innerWidth-.5, y=e.clientY/innerHeight-.5;
+    document.querySelectorAll('.hstrip').forEach((el,i)=>{
+      const d=[14,22,10][i]||14;
+      el.style.transform=`translate(${x*d}px,${y*d}px) rotateY(${x*7}deg) rotateX(${-y*7}deg)`;
+    });
+    document.querySelectorAll('.pill-img').forEach((el,i)=>{
+      const d=i?16:10;
+      el.style.translate=`${x*d}px ${y*d}px`;
+    });
+  });
+  heroEl.addEventListener('mouseleave',()=>{
+    document.querySelectorAll('.hstrip').forEach(el=>el.style.transform='');
+    document.querySelectorAll('.pill-img').forEach(el=>el.style.translate='');
+  });
+}
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// counters
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const el=e.target,t=+el.dataset.count;let n=0;const i=setInterval(()=>{n++;el.textContent=n;if(n>=t)clearInterval(i)},45);cio.unobserve(el)}}),{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+// magnetic
+document.querySelectorAll('.magnetic').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.28}px)`});b.addEventListener('mouseleave',()=>b.style.transform='')});
+// before / after
+const ba=document.getElementById('ba'),after=document.getElementById('baAfter'),handle=document.getElementById('baHandle');
+function setBA(x){const r=ba.getBoundingClientRect();let pc=Math.max(4,Math.min(96,(x-r.left)/r.width*100));after.style.clipPath=`inset(0 0 0 ${pc}%)`;handle.style.left=pc+'%'}
+let drag=false;
+ba.addEventListener('pointerdown',e=>{drag=true;setBA(e.clientX)});
+addEventListener('pointermove',e=>{if(drag)setBA(e.clientX)});
+addEventListener('pointerup',()=>drag=false);
+// form
+document.getElementById('quoteForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=fName.value,em=fEmail.value,s=fService.value,m=fMsg.value;
+  const body=encodeURIComponent(`Name/Brand: ${n}\nEmail: ${em}\nService: ${s}\n\nProject details:\n${m}`);
+  location.href=`mailto:sharjeelahmad21759@gmail.com?subject=${encodeURIComponent('Quote Request — '+s+' — '+n)}&body=${body}`;
+});
+</script>
+</body>
+</html>
